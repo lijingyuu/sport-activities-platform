@@ -4,16 +4,19 @@ const cors = require('cors');
 const app = express();
 const port = process.env.PORT || 3001;
 
+// 配置 cors 中间件，允许所有来源的请求
+app.use(cors());
+
+// 解析 JSON 格式的请求体
+app.use(express.json());
+
 // 添加日志中间件
 app.use((req, res, next) => {
     console.log(`收到请求: ${req.method} ${req.url}`);
+    console.log('请求头:', req.headers);
+    console.log('请求体:', req.body);
     next();
 });
-
-// 使用 cors 中间件
-app.use(cors());
-// 解析 JSON 格式的请求体
-app.use(express.json());
 
 // 引入用户相关的路由模块
 const userRoutes = require('./routes/userRoutes');
@@ -24,10 +27,8 @@ app.use('/api', userRoutes);
 
 // 引入活动相关的路由模块
 const activityRoutes = require('./routes/activityRoutes');
-
 // 打印路由加载信息
 console.log('活动路由已加载:', activityRoutes);
-
 // 将活动路由挂载到 /api/activities 路径下
 app.use('/api/activities', activityRoutes);
 

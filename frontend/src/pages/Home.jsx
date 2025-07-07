@@ -35,9 +35,12 @@ const Home = () => {
             return;
         }
         try {
-            // 打印搜索请求地址，确认是否正确
-            console.log('搜索请求地址:', `/api/activities/search?keyword=${searchTerm}`); 
-            const response = await axios.get(`/api/activities/search?keyword=${searchTerm}`);
+            const requestUrl = 'http://localhost:3001/api/activities/search';
+            const response = await axios.post(requestUrl, { keyword: searchTerm }, {
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
             const data = Array.isArray(response.data) ? response.data : [];
             setFilteredActivities(data);
         } catch (err) {

@@ -54,8 +54,11 @@ const searchActivities = (keyword, callback) => {
             a.description LIKE ?
     `;
     const param = `%${keyword}%`;
+    console.log('执行的 SQL 语句:', sql); // 打印 SQL 语句
+    console.log('SQL 参数:', [param, param, param, param]); // 打印 SQL 参数
     db.all(sql, [param, param, param, param], (err, rows) => {
         if (err) {
+            console.error('搜索活动出错:', err); 
             return callback(err, null);
         }
         callback(null, rows);
