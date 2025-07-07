@@ -22,6 +22,15 @@ console.log('用户路由已加载:', userRoutes);
 // 将用户路由挂载到 /api 路径下
 app.use('/api', userRoutes);
 
+// 引入活动相关的路由模块
+const activityRoutes = require('./routes/activityRoutes');
+
+// 打印路由加载信息
+console.log('活动路由已加载:', activityRoutes);
+
+// 将活动路由挂载到 /api/activities 路径下
+app.use('/api/activities', activityRoutes);
+
 // 启动服务器
 app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
