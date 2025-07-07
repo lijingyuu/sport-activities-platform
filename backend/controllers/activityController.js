@@ -28,6 +28,11 @@ const searchActivities = async (req, res) => {
     console.log('收到的搜索关键词:', keyword); 
     try {
         const activities = await activityService.searchActivities(keyword);
+        // 如果搜索结果为空，返回包含 fault 字段的对象
+        if (activities.length === 0) {
+            res.status(200).json({ fault: "没有搜索到相关活动" });
+            return;
+        }
         console.log('搜索结果:', activities); 
         res.status(200).json(activities);
     } catch (error) {

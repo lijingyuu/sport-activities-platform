@@ -12,13 +12,13 @@ CREATE TABLE IF NOT EXISTS activities (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     description TEXT,
-    sport_type TEXT NOT NULL, -- 活动类型
+    sport_type TEXT NOT NULL,
     location TEXT NOT NULL,
     start_time DATETIME NOT NULL,
     end_time DATETIME NOT NULL,
-    max_participants INTEGER, -- 共招募几人
-    current_participants INTEGER DEFAULT 0, -- 已招募几人
-    cost REAL, -- 活动费用
+    max_participants INTEGER,
+    -- 添加 cost 列，可根据需求设置默认值和约束
+    cost REAL DEFAULT 0, 
     created_by INTEGER NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (created_by) REFERENCES users(id)

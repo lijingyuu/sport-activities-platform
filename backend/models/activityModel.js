@@ -1,5 +1,11 @@
 const sqlite3 = require('sqlite3').verbose();
-const db = new sqlite3.Database(process.env.DB_PATH);
+const db = new sqlite3.Database(process.env.DB_PATH, (err) => {
+    if (err) {
+        console.error('数据库连接出错:', err.message);
+    } else {
+        console.log('数据库连接成功');
+    }
+});
 
 /**
  * 获取所有活动

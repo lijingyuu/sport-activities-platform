@@ -42,7 +42,6 @@ const createActivity = async (activity) => {
     return new Promise((resolve, reject) => {
         activityModel.createActivity(activity, (err, id) => {
             if (err) {
-                console.error('服务层创建活动出错:', err); // 打印详细错误信息
                 reject(err);
             } else {
                 resolve(id);

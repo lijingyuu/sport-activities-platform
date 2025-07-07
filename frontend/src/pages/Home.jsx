@@ -9,6 +9,7 @@ const Home = () => {
     const [filteredActivities, setFilteredActivities] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [searchError, setSearchError] = useState(null);
 
     useEffect(() => {
         const fetchActivities = async () => {
@@ -32,17 +33,23 @@ const Home = () => {
     const handleSearch = async (searchTerm) => {
         if (!searchTerm) {
             setFilteredActivities(activities);
+            setSearchError(null);
             return;
         }
+        
         try {
             const requestUrl = 'http://localhost:3001/api/activities/search';
-            const response = await axios.post(requestUrl, { keyword: searchTerm }, {
-                headers: {
-                    'Content-Type': 'application/json'
-                }
-            });
-            const data = Array.isArray(response.data) ? response.data : [];
-            setFilteredActivities(data);
+            const response = await axios.post(requestUrl, { keyword: searchTerm });
+            if (response.data.fault) {
+                setSearchError(response.data.fault);
+                // alert(response.data.fault);
+                setFilteredActivities([]);
+            } else {
+                const data = Array.isArray(response.data) ? response.data : [];
+                setFilteredActivities(data);
+                setSearchError(null);
+            }
+
         } catch (err) {
             setError('搜索活动失败，请稍后重试');
             console.error('搜索活动出错:', err);
@@ -73,6 +80,9 @@ const Home = () => {
                 </Link>
             </div>
             <SearchBar onSearch={handleSearch} />
+            {searchError && (
+                <div className="text-center py-20 text-orange-500">{searchError}</div>
+            )}
             {Array.isArray(filteredActivities) ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {filteredActivities.map(activity => (
