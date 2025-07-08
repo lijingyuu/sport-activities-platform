@@ -73,11 +73,14 @@ const getActivitiesByUser = async (userId) => {
  * @returns {Promise<Object>} - 包含活动详情的对象
  */
 const getActivityById = async (activityId) => {
+    console.log('服务层收到获取活动详情请求，活动 ID:', activityId); // 添加日志
     return new Promise((resolve, reject) => {
         activityModel.getActivityById(activityId, (err, activity) => {
             if (err) {
+                console.error('模型层获取活动详情出错:', err); // 添加日志
                 reject(err);
             } else {
+                console.log('模型层返回的活动详情:', activity); // 添加日志
                 resolve(activity);
             }
         });

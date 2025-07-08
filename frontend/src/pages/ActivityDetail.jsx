@@ -15,6 +15,7 @@ const ActivityDetail = () => {
     const fetchActivityDetail = async () => {
       try {
         const response = await axios.get(`http://localhost:3001/api/activities/${activityId}`);
+        console.log('活动详情响应数据:', response.data); // 打印响应数据，方便调试
         setActivity(response.data);
       } catch (err) {
         setError('获取活动详情失败，请稍后重试');
@@ -30,6 +31,12 @@ const ActivityDetail = () => {
   const handleRegister = async () => {
     if (!user) {
       alert('请先登录');
+      navigate('/login');
+      return;
+    }
+
+    if (!user.id) {
+      alert('用户信息不完整，请重新登录');
       navigate('/login');
       return;
     }
@@ -67,11 +74,22 @@ const ActivityDetail = () => {
       <p>创建者用户名: {activity.username}</p>
       <p>人数: {activity.registered_count || 0}/{activity.max_participants || '无限制'}</p>
       <button
-        className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-blue-500 focus:ring-offset-2"
+        className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-blue-500 focus:ring-offset-2 mb-8"
         onClick={handleRegister}
       >
         报名
       </button>
+      {/* 已报名用户列表放在最下面 */}
+      <h2 className="text-2xl font-bold mb-4">已报名用户列表</h2>
+      {activity.registered_users && activity.registered_users.length > 0 ? (
+        <ul className="list-disc list-inside">
+          {activity.registered_users.map(user => (
+            <li key={user.id}>{user.username} ({user.email})</li>
+          ))}
+        </ul>
+      ) : (
+        <p>暂无报名用户</p>
+      )}
     </div>
   );
 };

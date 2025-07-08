@@ -74,13 +74,16 @@ const getActivitiesByUser = async (req, res) => {
  */
 const getActivityById = async (req, res) => {
     const { activityId } = req.params;
+    console.log('收到获取活动详情请求，活动 ID:', activityId); // 添加日志
     try {
         const activity = await activityService.getActivityById(activityId);
+        console.log('获取到的活动详情:', activity); // 添加日志
         if (!activity) {
             return res.status(404).json({ message: '未找到该活动' });
         }
         res.status(200).json(activity);
     } catch (error) {
+        console.error('获取活动详情失败:', error); // 添加日志
         res.status(500).json({ message: '获取活动详情失败', error: error.message });
     }
 };

@@ -12,8 +12,10 @@ const checkDatabaseConnection = () => {
     return new Promise((resolve, reject) => {
         db.get('SELECT 1', (err) => {
             if (err) {
+                console.error('数据库查询测试出错:', err); // 添加日志
                 reject(err);
             } else {
+                console.log('数据库查询测试成功'); // 添加日志
                 resolve();
             }
         });
@@ -162,11 +164,28 @@ const getActivityById = (activityId, callback) => {
         WHERE a.id = ?
         GROUP BY a.id, u.username
     `;
+    const userSql = `
+        SELECT 
+            u.id,
+            u.username,
+            u.email
+        FROM users u
+        JOIN registrations r ON u.id = r.user_id
+        WHERE r.activity_id = ?
+    `;
     db.get(sql, [activityId], (err, row) => {
         if (err) {
             return callback(err, null);
         }
-        callback(null, row);
+        db.all(userSql, [activityId], (userErr, users) => {
+            if (userErr) {
+                return callback(userErr, null);
+            }
+            if (row) {
+                row.registered_users = users;
+            }
+            callback(null, row);
+        });
     });
 };
 
