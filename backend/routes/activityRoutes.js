@@ -17,4 +17,7 @@ router.post('/search', activityController.searchActivities);
 // 获取用户创建的活动
 router.get('/user/:userId', activityController.getActivitiesByUser);
 
+// 根据活动 ID 获取活动详情
+router.get('/:activityId', activityController.getActivityById);
+
 module.exports = router;

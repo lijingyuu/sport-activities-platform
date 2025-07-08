@@ -123,9 +123,41 @@ const getActivitiesByUser = (userId, callback) => {
     });
 };
 
+/**
+ * 根据活动 ID 获取活动详情
+ * @param {number} activityId - 活动 ID
+ * @param {function} callback - 回调函数，处理查询结果
+ */
+const getActivityById = (activityId, callback) => {
+    const sql = `
+        SELECT 
+            a.id, 
+            a.name, 
+            a.sport_type, 
+            a.start_time, 
+            a.end_time, 
+            a.location, 
+            a.max_participants, 
+            a.cost, 
+            a.description,
+            a.created_by,
+            u.username
+        FROM activities a
+        JOIN users u ON a.created_by = u.id
+        WHERE a.id = ?
+    `;
+    db.get(sql, [activityId], (err, row) => {
+        if (err) {
+            return callback(err, null);
+        }
+        callback(null, row);
+    });
+};
+
 module.exports = {
     getAllActivities,
     searchActivities,
     createActivity,
-    getActivitiesByUser
+    getActivitiesByUser,
+    getActivityById // 导出新方法
 };

@@ -4,6 +4,7 @@ import Register from '../pages/Register';
 import Login from '../pages/Login';
 import CreateActivity from '../pages/CreateActivity';
 import MyActivities from '../pages/MyActivities';
+import ActivityDetail from '../pages/ActivityDetail'; // 确保正确导入
 
 const router = createBrowserRouter([
   {
@@ -25,6 +26,10 @@ const router = createBrowserRouter([
   {
     path: '/my-activities',
     element: <MyActivities />,
+  },
+  {
+    path: '/activity/:activityId', // 确保路径配置正确
+    element: <ActivityDetail />,
   },
 ]);
 

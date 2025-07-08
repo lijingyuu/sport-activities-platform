@@ -67,9 +67,28 @@ const getActivitiesByUser = async (req, res) => {
     }
 };
 
+/**
+ * 根据活动 ID 获取活动详情
+ * @param {Object} req - 请求对象
+ * @param {Object} res - 响应对象
+ */
+const getActivityById = async (req, res) => {
+    const { activityId } = req.params;
+    try {
+        const activity = await activityService.getActivityById(activityId);
+        if (!activity) {
+            return res.status(404).json({ message: '未找到该活动' });
+        }
+        res.status(200).json(activity);
+    } catch (error) {
+        res.status(500).json({ message: '获取活动详情失败', error: error.message });
+    }
+};
+
 module.exports = {
     getActivities,
     searchActivities,
     createActivity,
-    getActivitiesByUser
+    getActivitiesByUser,
+    getActivityById // 导出新方法
 };

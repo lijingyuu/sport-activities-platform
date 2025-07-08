@@ -67,9 +67,27 @@ const getActivitiesByUser = async (userId) => {
     });
 };
 
+/**
+ * 根据活动 ID 获取活动详情
+ * @param {number} activityId - 活动 ID
+ * @returns {Promise<Object>} - 包含活动详情的对象
+ */
+const getActivityById = async (activityId) => {
+    return new Promise((resolve, reject) => {
+        activityModel.getActivityById(activityId, (err, activity) => {
+            if (err) {
+                reject(err);
+            } else {
+                resolve(activity);
+            }
+        });
+    });
+};
+
 module.exports = {
     getActivities,
     searchActivities,
     createActivity,
-    getActivitiesByUser
+    getActivitiesByUser,
+    getActivityById // 导出新方法
 };
