@@ -8,6 +8,8 @@ const ActivityCard = ({ activity }) => {
             {activity.sport_type && <p className="mb-2">类型: {activity.sport_type}</p>}
             {activity.location && <p className="mb-2">地点: {activity.location}</p>}
             {activity.start_time && activity.end_time && <p>时间: {activity.start_time} - {activity.end_time}</p>}
+            {/* 显示创建者信息 */}
+            {activity.created_by && <p>创建者: {activity.creatorUsername || '未知'}</p>}
         </div>
     );
 };

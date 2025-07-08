@@ -3,6 +3,7 @@ import Home from '../pages/Home';
 import Register from '../pages/Register';
 import Login from '../pages/Login';
 import CreateActivity from '../pages/CreateActivity';
+import MyActivities from '../pages/MyActivities';
 
 const router = createBrowserRouter([
   {
@@ -20,6 +21,10 @@ const router = createBrowserRouter([
   {
     path: '/create-activity',
     element: <CreateActivity />,
+  },
+  {
+    path: '/my-activities',
+    element: <MyActivities />,
   },
 ]);
 

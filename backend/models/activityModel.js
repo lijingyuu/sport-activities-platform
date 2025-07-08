@@ -21,9 +21,9 @@ const getAllActivities = (callback) => {
             a.end_time, 
             a.location, 
             a.max_participants, 
-            a.current_participants, 
             a.cost, 
-            a.description 
+            a.description,
+            a.created_by
         FROM activities a
     `;
     db.all(sql, (err, rows) => {
@@ -49,9 +49,9 @@ const searchActivities = (keyword, callback) => {
             a.end_time, 
             a.location, 
             a.max_participants, 
-            a.current_participants, 
             a.cost, 
-            a.description 
+            a.description,
+            a.created_by
         FROM activities a
         WHERE 
             a.name LIKE ? OR 
@@ -60,8 +60,6 @@ const searchActivities = (keyword, callback) => {
             a.description LIKE ?
     `;
     const param = `%${keyword}%`;
-    console.log('执行的 SQL 语句:', sql); // 打印 SQL 语句
-    console.log('SQL 参数:', [param, param, param, param]); // 打印 SQL 参数
     db.all(sql, [param, param, param, param], (err, rows) => {
         if (err) {
             console.error('搜索活动出错:', err); 
@@ -85,15 +83,44 @@ const createActivity = (activity, callback) => {
     `;
     db.run(sql, [name, description, sport_type, location, start_time, end_time, max_participants, cost, created_by], function (err) {
         if (err) {
-            console.error('数据库插入活动数据出错:', err); // 打印详细错误信息
+            console.error('数据库插入活动数据出错:', err); 
             return callback(err, null);
         }
         callback(null, this.lastID);
     });
 };
 
+/**
+ * 获取用户创建的活动
+ * @param {number} userId - 用户 ID
+ * @param {function} callback - 回调函数，处理查询结果
+ */
+const getActivitiesByUser = (userId, callback) => {
+    const sql = `
+        SELECT 
+            a.id, 
+            a.name, 
+            a.sport_type, 
+            a.start_time, 
+            a.end_time, 
+            a.location, 
+            a.max_participants, 
+            a.cost, 
+            a.description 
+        FROM activities a
+        WHERE a.created_by = ?
+    `;
+    db.all(sql, [userId], (err, rows) => {
+        if (err) {
+            return callback(err, null);
+        }
+        callback(null, rows);
+    });
+};
+
 module.exports = {
     getAllActivities,
     searchActivities,
-    createActivity
+    createActivity,
+    getActivitiesByUser
 };

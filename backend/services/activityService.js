@@ -50,8 +50,26 @@ const createActivity = async (activity) => {
     });
 };
 
+/**
+ * 获取用户创建的活动
+ * @param {number} userId - 用户 ID
+ * @returns {Promise<Array>} - 包含用户创建活动信息的数组
+ */
+const getActivitiesByUser = async (userId) => {
+    return new Promise((resolve, reject) => {
+        activityModel.getActivitiesByUser(userId, (err, activities) => {
+            if (err) {
+                reject(err);
+            } else {
+                resolve(activities);
+            }
+        });
+    });
+};
+
 module.exports = {
     getActivities,
     searchActivities,
-    createActivity
+    createActivity,
+    getActivitiesByUser // 添加该方法导出
 };

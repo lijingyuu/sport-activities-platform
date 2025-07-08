@@ -2,12 +2,19 @@ const express = require('express');
 const router = express.Router();
 const activityController = require('../controllers/activityController');
 
+// 打印所有函数的类型
+console.log('getActivities 类型:', typeof activityController.getActivities);
+console.log('searchActivities 类型:', typeof activityController.searchActivities);
+console.log('createActivity 类型:', typeof activityController.createActivity);
+console.log('getActivitiesByUser 类型:', typeof activityController.getActivitiesByUser);
+
 // 获取所有活动
 router.get('/', activityController.getActivities);
+
 // 搜索活动，使用 POST 请求
 router.post('/search', activityController.searchActivities);
 
-// 创建活动
-router.post('/', activityController.createActivity);
+// 获取用户创建的活动
+router.get('/user/:userId', activityController.getActivitiesByUser);
 
 module.exports = router;

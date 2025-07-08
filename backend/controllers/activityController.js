@@ -20,20 +20,16 @@ const getActivities = async (req, res) => {
  * @param {Object} res - 响应对象
  */
 const searchActivities = async (req, res) => {
-    // 从请求体中获取关键词
     const { keyword } = req.body;
     if (!keyword) {
         return res.status(400).json({ message: '缺少搜索关键词' });
     }
-    console.log('收到的搜索关键词:', keyword); 
     try {
         const activities = await activityService.searchActivities(keyword);
-        // 如果搜索结果为空，返回包含 fault 字段的对象
         if (activities.length === 0) {
             res.status(200).json({ fault: "没有搜索到相关活动" });
             return;
         }
-        console.log('搜索结果:', activities); 
         res.status(200).json(activities);
     } catch (error) {
         res.status(500).json({ message: '搜索活动失败', error: error.message });
@@ -55,8 +51,25 @@ const createActivity = async (req, res) => {
     }
 };
 
+/**
+ * 获取用户创建的活动
+ * @param {Object} req - 请求对象
+ * @param {Object} res - 响应对象
+ */
+const getActivitiesByUser = async (req, res) => {
+    try {
+        const userId = req.params.userId;
+        const activities = await activityService.getActivitiesByUser(userId);
+        res.json(activities);
+    } catch (error) {
+        console.error('获取用户活动出错:', error);
+        res.status(500).json({ error: '获取用户活动失败' });
+    }
+};
+
 module.exports = {
     getActivities,
     searchActivities,
-    createActivity
+    createActivity,
+    getActivitiesByUser
 };
