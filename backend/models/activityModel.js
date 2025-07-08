@@ -51,8 +51,10 @@ const searchActivities = (keyword, callback) => {
             a.max_participants, 
             a.cost, 
             a.description,
-            a.created_by
+            a.created_by,
+            u.username
         FROM activities a
+        JOIN users u ON a.created_by = u.id
         WHERE 
             a.name LIKE ? OR 
             a.sport_type LIKE ? OR 
@@ -106,8 +108,11 @@ const getActivitiesByUser = (userId, callback) => {
             a.location, 
             a.max_participants, 
             a.cost, 
-            a.description 
+            a.description,
+            a.created_by,
+            u.username
         FROM activities a
+        JOIN users u ON a.created_by = u.id
         WHERE a.created_by = ?
     `;
     db.all(sql, [userId], (err, rows) => {

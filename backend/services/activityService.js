@@ -71,5 +71,5 @@ module.exports = {
     getActivities,
     searchActivities,
     createActivity,
-    getActivitiesByUser // 添加该方法导出
+    getActivitiesByUser
 };
