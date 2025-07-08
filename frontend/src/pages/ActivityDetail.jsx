@@ -15,7 +15,7 @@ const ActivityDetail = () => {
     const fetchActivityDetail = async () => {
       try {
         const response = await axios.get(`http://localhost:3001/api/activities/${activityId}`);
-        console.log('活动详情响应数据:', response.data); // 打印响应数据，方便调试
+        console.log('活动详情响应数据:', response.data); 
         setActivity(response.data);
       } catch (err) {
         setError('获取活动详情失败，请稍后重试');
@@ -35,13 +35,7 @@ const ActivityDetail = () => {
       return;
     }
 
-    if (!user.id) {
-      alert('用户信息不完整，请重新登录');
-      navigate('/login');
-      return;
-    }
-
-    if (activity.registered_count >= activity.max_participants) {
+    if (activity && activity.registered_count >= activity.max_participants) {
       alert('该活动已报满');
       return;
     }
@@ -51,12 +45,37 @@ const ActivityDetail = () => {
         userId: user.id
       });
       alert(response.data.message);
-      // 刷新活动详情
       const newResponse = await axios.get(`http://localhost:3001/api/activities/${activityId}`);
       setActivity(newResponse.data);
     } catch (err) {
       alert('报名失败，请稍后重试');
       console.error('报名出错:', err);
+    }
+  };
+
+  const handleCancelRegistration = async () => {
+    if (!user) {
+      alert('请先登录');
+      navigate('/login');
+      return;
+    }
+
+    if (!activity.registered_users || !activity.registered_users.some(registeredUser => registeredUser.id === user.id)) {
+      alert('您未报名该活动');
+      return;
+    }
+
+    try {
+      const response = await axios.post(`http://localhost:3001/api/activities/${activityId}/cancel`, {
+        userId: user.id
+      });
+      alert(response.data.message);
+      const newResponse = await axios.get(`http://localhost:3001/api/activities/${activityId}`);
+      setActivity(newResponse.data);
+    } catch (err) {
+      alert('取消失败，请稍后重试');
+      // 打印详细错误信息
+      console.error('取消报名出错:', err.response?.data || err.message);
     }
   };
 
@@ -73,18 +92,25 @@ const ActivityDetail = () => {
       <p>创建者 ID: {activity.created_by}</p>
       <p>创建者用户名: {activity.username}</p>
       <p>人数: {activity.registered_count || 0}/{activity.max_participants || '无限制'}</p>
-      <button
-        className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-blue-500 focus:ring-offset-2 mb-8"
-        onClick={handleRegister}
-      >
-        报名
-      </button>
-      {/* 已报名用户列表放在最下面 */}
+      <div className="mb-8">
+        <button
+          className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-blue-500 focus:ring-offset-2 mr-4"
+          onClick={handleRegister}
+        >
+          报名
+        </button>
+        <button
+          className="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 focus:outline-none focus:ring-red-500 focus:ring-offset-2"
+          onClick={handleCancelRegistration}
+        >
+          取消报名
+        </button>
+      </div>
       <h2 className="text-2xl font-bold mb-4">已报名用户列表</h2>
       {activity.registered_users && activity.registered_users.length > 0 ? (
         <ul className="list-disc list-inside">
-          {activity.registered_users.map(user => (
-            <li key={user.id}>{user.username} ({user.email})</li>
+          {activity.registered_users.map(registeredUser => (
+            <li key={registeredUser.id}>{registeredUser.username} ({registeredUser.email})</li>
           ))}
         </ul>
       ) : (

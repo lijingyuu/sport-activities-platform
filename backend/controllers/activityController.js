@@ -116,11 +116,44 @@ const registerForActivity = async (req, res) => {
     }
 };
 
+/**
+ * 处理取消活动报名请求
+ * @param {Object} req - 请求对象
+ * @param {Object} res - 响应对象
+ */
+const cancelRegistration = async (req, res) => {
+    try {
+        // 解析活动 ID 和用户 ID
+        const activityId = parseInt(req.params.activityId, 10);
+        const { userId } = req.body;
+        const parsedUserId = parseInt(userId, 10);
+
+        // 检查 ID 是否为有效数字
+        if (isNaN(activityId) || isNaN(parsedUserId)) {
+            return res.status(400).json({ message: '活动 ID 或用户 ID 格式错误' });
+        }
+
+        // 调用服务层取消报名方法
+        const changes = await activityService.cancelRegistration(parsedUserId, activityId);
+
+        if (changes === 0) {
+            return res.status(400).json({ message: '您未报名该活动' });
+        }
+
+        res.status(200).json({ message: '取消成功' });
+    } catch (error) {
+        // 打印详细错误信息
+        console.error('处理取消活动报名请求出错:', error);
+        res.status(500).json({ message: '取消失败', error: error.message });
+    }
+};
+
 module.exports = {
     getActivities,
     searchActivities,
     createActivity,
     getActivitiesByUser,
     getActivityById,
-    registerForActivity
+    registerForActivity,
+    cancelRegistration // 确保包含该函数
 };

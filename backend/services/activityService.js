@@ -122,6 +122,26 @@ const checkActivityFull = async (activityId) => {
     });
 };
 
+/**
+ * 取消报名记录
+ * @param {number} userId - 用户 ID
+ * @param {number} activityId - 活动 ID
+ * @returns {Promise<number>} - 受影响的行数
+ */
+const cancelRegistration = async (userId, activityId) => {
+    return new Promise((resolve, reject) => {
+        activityModel.cancelRegistration(userId, activityId, (err, changes) => {
+            if (err) {
+                // 打印错误信息
+                console.error('服务层取消报名出错:', err);
+                reject(err);
+            } else {
+                resolve(changes);
+            }
+        });
+    });
+};
+
 module.exports = {
     getActivities,
     searchActivities,
@@ -129,5 +149,6 @@ module.exports = {
     getActivitiesByUser,
     getActivityById,
     createRegistration,
-    checkActivityFull
+    checkActivityFull,
+    cancelRegistration
 };

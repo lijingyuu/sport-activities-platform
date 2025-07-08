@@ -249,3 +249,35 @@ module.exports = {
     createRegistration,
     checkActivityFull // 添加这一行
 };
+
+/**
+ * 取消报名记录
+ * @param {number} userId - 用户 ID
+ * @param {number} activityId - 活动 ID
+ * @param {function} callback - 回调函数，处理操作结果
+ */
+const cancelRegistration = (userId, activityId, callback) => {
+    const sql = `
+        DELETE FROM registrations 
+        WHERE user_id = ? AND activity_id = ?
+    `;
+    db.run(sql, [userId, activityId], function (err) {
+        if (err) {
+            // 打印错误信息
+            console.error('取消报名记录出错:', err);
+            return callback(err, null);
+        }
+        callback(null, this.changes);
+    });
+};
+
+module.exports = {
+    getAllActivities,
+    searchActivities,
+    createActivity,
+    getActivitiesByUser,
+    getActivityById,
+    createRegistration,
+    checkActivityFull,
+    cancelRegistration
+};
