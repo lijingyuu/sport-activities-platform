@@ -84,10 +84,47 @@ const getActivityById = async (activityId) => {
     });
 };
 
+/**
+ * 创建报名记录
+ * @param {number} userId - 用户 ID
+ * @param {number} activityId - 活动 ID
+ * @returns {Promise<number>} - 新报名记录的 ID
+ */
+const createRegistration = async (userId, activityId) => {
+    return new Promise((resolve, reject) => {
+        activityModel.createRegistration(userId, activityId, (err, id) => {
+            if (err) {
+                reject(err);
+            } else {
+                resolve(id);
+            }
+        });
+    });
+};
+
+/**
+ * 检查活动是否已满
+ * @param {number} activityId - 活动 ID
+ * @returns {Promise<boolean>} - 活动是否已满
+ */
+const checkActivityFull = async (activityId) => {
+    return new Promise((resolve, reject) => {
+        activityModel.checkActivityFull(activityId, (err, isFull) => {
+            if (err) {
+                reject(err);
+            } else {
+                resolve(isFull);
+            }
+        });
+    });
+};
+
 module.exports = {
     getActivities,
     searchActivities,
     createActivity,
     getActivitiesByUser,
-    getActivityById // 导出新方法
+    getActivityById,
+    createRegistration,
+    checkActivityFull
 };

@@ -20,4 +20,7 @@ router.get('/user/:userId', activityController.getActivitiesByUser);
 // 根据活动 ID 获取活动详情
 router.get('/:activityId', activityController.getActivityById);
 
+// 活动报名接口
+router.post('/:activityId/register', activityController.registerForActivity);
+
 module.exports = router;

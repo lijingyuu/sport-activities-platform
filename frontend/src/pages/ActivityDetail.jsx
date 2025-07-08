@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { useAuth } from '../contexts/AuthContext';
 
 const ActivityDetail = () => {
   const { activityId } = useParams();
   const [activity, setActivity] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchActivityDetail = async () => {
@@ -24,6 +27,32 @@ const ActivityDetail = () => {
     fetchActivityDetail();
   }, [activityId]);
 
+  const handleRegister = async () => {
+    if (!user) {
+      alert('请先登录');
+      navigate('/login');
+      return;
+    }
+
+    if (activity.registered_count >= activity.max_participants) {
+      alert('该活动已报满');
+      return;
+    }
+
+    try {
+      const response = await axios.post(`http://localhost:3001/api/activities/${activityId}/register`, {
+        userId: user.id
+      });
+      alert(response.data.message);
+      // 刷新活动详情
+      const newResponse = await axios.get(`http://localhost:3001/api/activities/${activityId}`);
+      setActivity(newResponse.data);
+    } catch (err) {
+      alert('报名失败，请稍后重试');
+      console.error('报名出错:', err);
+    }
+  };
+
   if (loading) return <div className="text-center py-20 text-xl">加载中...</div>;
   if (error) return <div className="text-center py-20 text-red-500">{error}</div>;
   if (!activity) return <div className="text-center py-20 text-orange-500">未找到该活动</div>;
@@ -36,7 +65,13 @@ const ActivityDetail = () => {
       <p>时间: {activity.start_time} - {activity.end_time}</p>
       <p>创建者 ID: {activity.created_by}</p>
       <p>创建者用户名: {activity.username}</p>
-      {/* 可添加更多活动信息 */}
+      <p>人数: {activity.registered_count || 0}/{activity.max_participants || '无限制'}</p>
+      <button
+        className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-blue-500 focus:ring-offset-2"
+        onClick={handleRegister}
+      >
+        报名
+      </button>
     </div>
   );
 };

@@ -7,6 +7,19 @@ const db = new sqlite3.Database(process.env.DB_PATH, (err) => {
     }
 });
 
+// 添加数据库连接检查函数
+const checkDatabaseConnection = () => {
+    return new Promise((resolve, reject) => {
+        db.get('SELECT 1', (err) => {
+            if (err) {
+                reject(err);
+            } else {
+                resolve();
+            }
+        });
+    });
+};
+
 /**
  * 获取所有活动
  * @param {function} callback - 回调函数，处理查询结果
@@ -141,10 +154,13 @@ const getActivityById = (activityId, callback) => {
             a.cost, 
             a.description,
             a.created_by,
-            u.username
+            u.username,
+            COUNT(r.id) AS registered_count
         FROM activities a
         JOIN users u ON a.created_by = u.id
+        LEFT JOIN registrations r ON a.id = r.activity_id
         WHERE a.id = ?
+        GROUP BY a.id, u.username
     `;
     db.get(sql, [activityId], (err, row) => {
         if (err) {
@@ -154,10 +170,63 @@ const getActivityById = (activityId, callback) => {
     });
 };
 
+/**
+ * 创建报名记录
+ * @param {number} userId - 用户 ID
+ * @param {number} activityId - 活动 ID
+ * @param {function} callback - 回调函数，处理操作结果
+ */
+const createRegistration = async (userId, activityId, callback) => {
+    try {
+        await checkDatabaseConnection();
+        const sql = `
+            INSERT INTO registrations (user_id, activity_id)
+            VALUES (?, ?)
+        `;
+        db.run(sql, [userId, activityId], function (err) {
+            if (err) {
+                console.error('创建报名记录出错:', err);
+                return callback(err, null);
+            }
+            callback(null, this.lastID);
+        });
+    } catch (error) {
+        console.error('数据库连接检查失败:', error);
+        callback(error, null);
+    }
+};
+
+/**
+ * 检查活动是否已满
+ * @param {number} activityId - 活动 ID
+ * @param {function} callback - 回调函数，处理查询结果
+ */
+const checkActivityFull = (activityId, callback) => {
+    const sql = `
+        SELECT 
+            a.max_participants,
+            COUNT(r.id) AS registered_count
+        FROM activities a
+        LEFT JOIN registrations r ON a.id = r.activity_id
+        WHERE a.id = ?
+        GROUP BY a.id
+    `;
+    db.get(sql, [activityId], (err, row) => {
+        if (err) {
+            return callback(err, null);
+        }
+        const isFull = row && row.max_participants !== null && row.registered_count >= row.max_participants;
+        callback(null, isFull);
+    });
+};
+
+// 确保 checkActivityFull 被正确导出
 module.exports = {
     getAllActivities,
     searchActivities,
     createActivity,
     getActivitiesByUser,
-    getActivityById // 导出新方法
+    getActivityById,
+    createRegistration,
+    checkActivityFull // 添加这一行
 };

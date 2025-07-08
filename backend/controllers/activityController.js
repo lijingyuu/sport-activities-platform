@@ -85,10 +85,39 @@ const getActivityById = async (req, res) => {
     }
 };
 
+/**
+ * 处理活动报名请求
+ * @param {Object} req - 请求对象
+ * @param {Object} res - 响应对象
+ */
+const registerForActivity = async (req, res) => {
+    const activityId = parseInt(req.params.activityId, 10); // 转换为数值类型
+    const { userId } = req.body;
+    const parsedUserId = parseInt(userId, 10); // 转换为数值类型
+
+    if (isNaN(activityId) || isNaN(parsedUserId)) {
+        return res.status(400).json({ message: '活动 ID 或用户 ID 格式错误' });
+    }
+
+    try {
+        const isFull = await activityService.checkActivityFull(activityId);
+        if (isFull) {
+            return res.status(400).json({ message: '该活动已报满' });
+        }
+
+        await activityService.createRegistration(parsedUserId, activityId);
+        res.status(201).json({ message: '报名成功' });
+    } catch (error) {
+        console.error('处理活动报名请求出错:', error); // 添加错误日志
+        res.status(500).json({ message: '报名失败', error: error.message });
+    }
+};
+
 module.exports = {
     getActivities,
     searchActivities,
     createActivity,
     getActivitiesByUser,
-    getActivityById // 导出新方法
+    getActivityById,
+    registerForActivity
 };
