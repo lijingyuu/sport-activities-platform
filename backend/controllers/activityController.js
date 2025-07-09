@@ -187,6 +187,37 @@ const getActivitiesByUserRegistration = async (req, res) => {
     }
 };
 
+/**
+ * 创建评论
+ * @param {Object} req - 请求对象
+ * @param {Object} res - 响应对象
+ */
+const createComment = async (req, res) => {
+    try {
+        const { activityId } = req.params;
+        const { userId, content } = req.body;
+        const commentId = await activityService.createComment(userId, activityId, content);
+        res.status(201).json({ message: '评论发表成功', commentId });
+    } catch (error) {
+        res.status(500).json({ message: '评论发表失败', error: error.message });
+    }
+};
+
+/**
+ * 获取活动的评论
+ * @param {Object} req - 请求对象
+ * @param {Object} res - 响应对象
+ */
+const getCommentsByActivityId = async (req, res) => {
+    try {
+        const { activityId } = req.params;
+        const comments = await activityService.getCommentsByActivityId(activityId);
+        res.json(comments);
+    } catch (error) {
+        res.status(500).json({ message: '获取评论失败', error: error.message });
+    }
+};
+
 module.exports = {
     getActivities,
     searchActivities,
@@ -196,5 +227,7 @@ module.exports = {
     registerForActivity,
     cancelRegistration,
     deleteActivity, // 添加删除活动方法
-    getActivitiesByUserRegistration
+    getActivitiesByUserRegistration,
+    createComment,
+    getCommentsByActivityId
 };

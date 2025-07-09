@@ -5,7 +5,9 @@ import Login from '../pages/Login';
 import CreateActivity from '../pages/CreateActivity';
 import MyActivities from '../pages/MyActivities';
 import ActivityDetail from '../pages/ActivityDetail';
-import MyOrders from '../pages/MyOrders'; // 确保路径正确
+// 确保正确导入 CommentPage 组件，如果文件不存在需要创建
+import CommentPage from '../pages/CommentPage'; 
+import MyOrders from '../pages/MyOrders'; // 导入 MyOrders 组件
 
 const router = createBrowserRouter([
   {
@@ -32,10 +34,13 @@ const router = createBrowserRouter([
     path: '/activity/:activityId',
     element: <ActivityDetail />,
   },
-  // 添加 /my-orders 路由
   {
-    path: '/my-orders',
-    element: <MyOrders />,
+    path: '/activity/:activityId/comments',
+    element: <CommentPage />,
+  },
+  {
+    path: '/my-orders', // 添加新路由
+    element: <MyOrders />, 
   },
 ]);
 

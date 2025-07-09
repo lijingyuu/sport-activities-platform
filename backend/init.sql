@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS registrations (
 );
 
 -- 评论表，用于存储用户对活动的评论
+-- 评论表，用于存储用户对活动的评论
 CREATE TABLE IF NOT EXISTS comments (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,

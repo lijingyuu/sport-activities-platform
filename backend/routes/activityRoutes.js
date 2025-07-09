@@ -40,4 +40,10 @@ console.log('getActivitiesByUserRegistration 类型:', typeof activityController
 // 获取用户报名的活动
 router.get('/user/:userId/registrations', activityController.getActivitiesByUserRegistration);
 
+// 创建评论
+router.post('/:activityId/comments', activityController.createComment);
+
+// 获取活动的评论
+router.get('/:activityId/comments', activityController.getCommentsByActivityId);
+
 module.exports = router;

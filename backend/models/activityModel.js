@@ -389,3 +389,66 @@ module.exports = {
     deleteActivity,
     getActivitiesByUserRegistration
 };
+
+/**
+ * 创建评论
+ * @param {number} userId - 用户 ID
+ * @param {number} activityId - 活动 ID
+ * @param {string} content - 评论内容
+ * @param {function} callback - 回调函数，处理操作结果
+ */
+const createComment = (userId, activityId, content, callback) => {
+    const sql = `
+        INSERT INTO comments (user_id, activity_id, content)
+        VALUES (?, ?, ?)
+    `;
+    db.run(sql, [userId, activityId, content], function (err) {
+        if (err) {
+            console.error('创建评论出错:', err);
+            return callback(err, null);
+        }
+        callback(null, this.lastID);
+    });
+};
+
+/**
+ * 获取活动的评论
+ * @param {number} activityId - 活动 ID
+ * @param {function} callback - 回调函数，处理查询结果
+ */
+const getCommentsByActivityId = (activityId, callback) => {
+    const sql = `
+        SELECT 
+            c.id,
+            c.content,
+            c.created_at,
+            u.username
+        FROM comments c
+        JOIN users u ON c.user_id = u.id
+        WHERE c.activity_id = ?
+        ORDER BY c.created_at DESC
+    `;
+    db.all(sql, [activityId], (err, rows) => {
+        if (err) {
+            console.error('获取活动评论出错:', err);
+            return callback(err, null);
+        }
+        callback(null, rows);
+    });
+};
+
+module.exports = {
+    getAllActivities,
+    searchActivities,
+    createActivity,
+    getActivitiesByUser,
+    getActivityById,
+    createRegistration,
+    checkActivityFull,
+    cancelRegistration,
+    deleteRegistrationsByActivityId,
+    deleteCommentsByActivityId,
+    getActivitiesByUserRegistration,
+    createComment,
+    getCommentsByActivityId
+};

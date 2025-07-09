@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../contexts/AuthContext';
+import { Link } from 'react-router-dom';
 
 const ActivityDetail = () => {
   const { activityId } = useParams();
@@ -152,6 +153,12 @@ const ActivityDetail = () => {
       ) : (
         <p>暂无报名用户</p>
       )}
+      {/* 确保 activityId 正确传递 */}
+      <Link to={`/activity/${activityId}/comments`}> 
+        <button className="mt-4 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-green-500 focus:ring-offset-2">
+          评论区
+        </button>
+      </Link>
     </div>
   );
 };

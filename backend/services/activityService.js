@@ -194,6 +194,42 @@ const getActivitiesByUserRegistration = async (userId) => {
     });
 };
 
+/**
+ * 创建评论
+ * @param {number} userId - 用户 ID
+ * @param {number} activityId - 活动 ID
+ * @param {string} content - 评论内容
+ * @returns {Promise<number>} - 新评论的 ID
+ */
+const createComment = async (userId, activityId, content) => {
+    return new Promise((resolve, reject) => {
+        activityModel.createComment(userId, activityId, content, (err, id) => {
+            if (err) {
+                reject(err);
+            } else {
+                resolve(id);
+            }
+        });
+    });
+};
+
+/**
+ * 获取活动的评论
+ * @param {number} activityId - 活动 ID
+ * @returns {Promise<Array>} - 包含评论信息的数组
+ */
+const getCommentsByActivityId = async (activityId) => {
+    return new Promise((resolve, reject) => {
+        activityModel.getCommentsByActivityId(activityId, (err, comments) => {
+            if (err) {
+                reject(err);
+            } else {
+                resolve(comments);
+            }
+        });
+    });
+};
+
 module.exports = {
     getActivities,
     searchActivities,
@@ -204,5 +240,7 @@ module.exports = {
     checkActivityFull,
     cancelRegistration,
     deleteActivity,
-    getActivitiesByUserRegistration
+    getActivitiesByUserRegistration,
+    createComment,
+    getCommentsByActivityId
 };
