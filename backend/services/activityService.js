@@ -142,6 +142,40 @@ const cancelRegistration = async (userId, activityId) => {
     });
 };
 
+/**
+ * 删除活动及其相关信息
+ * @param {number} activityId - 活动 ID
+ * @returns {Promise<void>}
+ */
+const deleteActivity = async (activityId) => {
+    return new Promise((resolve, reject) => {
+        // 先删除活动相关的报名记录
+        activityModel.deleteRegistrationsByActivityId(activityId, (err) => {
+            if (err) {
+                console.error('删除活动报名记录出错:', err);
+                return reject(err);
+            }
+
+            // 再删除活动评论
+            activityModel.deleteCommentsByActivityId(activityId, (err) => {
+                if (err) {
+                    console.error('删除活动评论出错:', err);
+                    return reject(err);
+                }
+
+                // 最后删除活动本身
+                activityModel.deleteActivity(activityId, (err) => {
+                    if (err) {
+                        console.error('删除活动出错:', err);
+                        return reject(err);
+                    }
+                    resolve();
+                });
+            });
+        });
+    });
+};
+
 module.exports = {
     getActivities,
     searchActivities,
@@ -150,5 +184,6 @@ module.exports = {
     getActivityById,
     createRegistration,
     checkActivityFull,
-    cancelRegistration
+    cancelRegistration,
+    deleteActivity
 };

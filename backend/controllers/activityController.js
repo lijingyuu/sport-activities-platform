@@ -148,12 +148,33 @@ const cancelRegistration = async (req, res) => {
     }
 };
 
+/**
+ * 删除活动
+ * @param {Object} req - 请求对象
+ * @param {Object} res - 响应对象
+ */
+const deleteActivity = async (req, res) => {
+    try {
+        const activityId = parseInt(req.params.activityId, 10);
+        if (isNaN(activityId)) {
+            return res.status(400).json({ message: '活动 ID 格式错误' });
+        }
+
+        await activityService.deleteActivity(activityId);
+        res.status(200).json({ message: '活动删除成功' });
+    } catch (error) {
+        console.error('删除活动出错:', error);
+        res.status(500).json({ message: '删除活动失败', error: error.message });
+    }
+};
+
 module.exports = {
     getActivities,
     searchActivities,
-    createActivity,
+    createActivity, // 确保包含该函数
     getActivitiesByUser,
     getActivityById,
     registerForActivity,
-    cancelRegistration // 确保包含该函数
+    cancelRegistration,
+    deleteActivity // 添加删除活动方法
 };

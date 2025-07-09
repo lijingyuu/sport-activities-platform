@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const activityController = require('../controllers/activityController'); // 导入 activityController
+const activityController = require('../controllers/activityController');
 
 // 打印所有函数的类型，包括新增的 cancelRegistration
 console.log('getActivities 类型:', typeof activityController.getActivities);
@@ -26,6 +26,12 @@ router.get('/:activityId', activityController.getActivityById);
 router.post('/:activityId/register', activityController.registerForActivity);
 
 // 取消活动报名接口
-router.post('/:activityId/cancel', activityController.cancelRegistration); 
+router.post('/:activityId/cancel', activityController.cancelRegistration);
+
+// 删除活动接口
+router.delete('/:activityId', activityController.deleteActivity);
+
+// 添加创建活动的路由
+router.post('/', activityController.createActivity);
 
 module.exports = router;

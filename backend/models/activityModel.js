@@ -271,6 +271,63 @@ const cancelRegistration = (userId, activityId, callback) => {
     });
 };
 
+/**
+ * 删除活动相关的报名记录
+ * @param {number} activityId - 活动 ID
+ * @param {function} callback - 回调函数，处理操作结果
+ */
+const deleteRegistrationsByActivityId = (activityId, callback) => {
+    const sql = `
+        DELETE FROM registrations 
+        WHERE activity_id = ?
+    `;
+    db.run(sql, [activityId], function (err) {
+        if (err) {
+            console.error('删除活动报名记录出错:', err);
+            return callback(err);
+        }
+        callback(null);
+    });
+};
+
+/**
+ * 删除活动相关的评论
+ * @param {number} activityId - 活动 ID
+ * @param {function} callback - 回调函数，处理操作结果
+ */
+const deleteCommentsByActivityId = (activityId, callback) => {
+    const sql = `
+        DELETE FROM comments 
+        WHERE activity_id = ?
+    `;
+    db.run(sql, [activityId], function (err) {
+        if (err) {
+            console.error('删除活动评论出错:', err);
+            return callback(err);
+        }
+        callback(null);
+    });
+};
+
+/**
+ * 删除活动
+ * @param {number} activityId - 活动 ID
+ * @param {function} callback - 回调函数，处理操作结果
+ */
+const deleteActivity = (activityId, callback) => {
+    const sql = `
+        DELETE FROM activities 
+        WHERE id = ?
+    `;
+    db.run(sql, [activityId], function (err) {
+        if (err) {
+            console.error('删除活动出错:', err);
+            return callback(err);
+        }
+        callback(null);
+    });
+};
+
 module.exports = {
     getAllActivities,
     searchActivities,
@@ -279,5 +336,8 @@ module.exports = {
     getActivityById,
     createRegistration,
     checkActivityFull,
-    cancelRegistration
+    cancelRegistration,
+    deleteRegistrationsByActivityId,
+    deleteCommentsByActivityId,
+    deleteActivity
 };

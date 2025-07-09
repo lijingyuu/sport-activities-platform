@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import SearchBar from '../components/SearchBar';
 import ActivityCard from '../components/ActivityCard';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
 const Home = () => {
@@ -12,10 +12,10 @@ const Home = () => {
   const [error, setError] = useState(null);
   const [searchError, setSearchError] = useState(null);
   const { user, logout } = useAuth();
+  const [searchParams] = useSearchParams();
 
   const fetchActivities = async () => {
     try {
-      // 确保请求路径和后端路由匹配
       const response = await axios.get('http://localhost:3001/api/activities');
       const data = Array.isArray(response.data) ? response.data : [];
       setActivities(data);
@@ -26,6 +26,21 @@ const Home = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  useEffect(() => {
+    fetchActivities();
+  }, []);
+
+  useEffect(() => {
+    const shouldRefetch = searchParams.get('refetch');
+    if (shouldRefetch === 'true') {
+      fetchActivities();
+    }
+  }, [searchParams]);
+
+  const refetchActivities = async () => {
+    await fetchActivities();
   };
 
   const handleSearch = async (searchTerm) => {
@@ -51,10 +66,6 @@ const Home = () => {
       console.error('搜索活动出错:', err);
     }
   };
-
-  useEffect(() => {
-    fetchActivities();
-  }, []);
 
   if (loading) return <div className="text-center py-20 text-xl">加载中...</div>;
   if (error) return <div className="text-center py-20 text-red-500">{error}</div>;

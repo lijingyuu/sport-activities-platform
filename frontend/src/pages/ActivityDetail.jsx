@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -10,6 +10,7 @@ const ActivityDetail = () => {
   const [error, setError] = useState(null);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   useEffect(() => {
     const fetchActivityDetail = async () => {
@@ -79,6 +80,31 @@ const ActivityDetail = () => {
     }
   };
 
+  const handleDeleteActivity = async () => {
+    if (!user) {
+      alert('请先登录');
+      navigate('/login');
+      return;
+    }
+
+    if (activity.created_by !== user.id) {
+      alert('您没有权限删除此活动');
+      return;
+    }
+
+    if (window.confirm('确定要删除此活动吗？删除后将无法恢复。')) {
+      try {
+        await axios.delete(`http://localhost:3001/api/activities/${activityId}`);
+        alert('活动删除成功');
+        // 携带参数跳转到首页，触发重新获取活动列表
+        navigate(`/?refetch=true`);
+      } catch (err) {
+        alert('删除活动失败，请稍后重试');
+        console.error('删除活动出错:', err);
+      }
+    }
+  };
+
   if (loading) return <div className="text-center py-20 text-xl">加载中...</div>;
   if (error) return <div className="text-center py-20 text-red-500">{error}</div>;
   if (!activity) return <div className="text-center py-20 text-orange-500">未找到该活动</div>;
@@ -100,11 +126,19 @@ const ActivityDetail = () => {
           报名
         </button>
         <button
-          className="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 focus:outline-none focus:ring-red-500 focus:ring-offset-2"
+          className="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 focus:outline-none focus:ring-red-500 focus:ring-offset-2 mr-4"
           onClick={handleCancelRegistration}
         >
           取消报名
         </button>
+        {activity.created_by === user.id && (
+          <button
+            className="bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-gray-500 focus:ring-offset-2"
+            onClick={handleDeleteActivity}
+          >
+            删除
+          </button>
+        )}
       </div>
       <h2 className="text-2xl font-bold mb-4">已报名用户列表</h2>
       {activity.registered_users && activity.registered_users.length > 0 ? (
