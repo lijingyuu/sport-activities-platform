@@ -168,6 +168,25 @@ const deleteActivity = async (req, res) => {
     }
 };
 
+/**
+ * 获取用户报名的活动
+ * @param {Object} req - 请求对象
+ * @param {Object} res - 响应对象
+ */
+const getActivitiesByUserRegistration = async (req, res) => {
+    try {
+        const userId = parseInt(req.params.userId, 10); // 转换为数值类型
+        if (isNaN(userId)) {
+            return res.status(400).json({ message: '用户 ID 格式错误' });
+        }
+        const activities = await activityService.getActivitiesByUserRegistration(userId);
+        res.json(activities);
+    } catch (error) {
+        console.error('获取用户报名活动出错:', error);
+        res.status(500).json({ error: '获取用户报名活动失败', details: error.message });
+    }
+};
+
 module.exports = {
     getActivities,
     searchActivities,
@@ -176,5 +195,6 @@ module.exports = {
     getActivityById,
     registerForActivity,
     cancelRegistration,
-    deleteActivity // 添加删除活动方法
+    deleteActivity, // 添加删除活动方法
+    getActivitiesByUserRegistration
 };

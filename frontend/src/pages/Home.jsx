@@ -107,8 +107,13 @@ const Home = () => {
             </button>
           </Link>
           <Link to="/my-activities">
-            <button className="bg-yellow-600 text-white px-6 py-3 rounded-lg hover:bg-yellow-700 focus:outline-none focus:ring-yellow-500 focus:ring-offset-2">
-              我的活动
+            <button className="bg-yellow-600 text-white px-6 py-3 rounded-lg hover:bg-yellow-700 focus:outline-none focus:ring-yellow-500 focus:ring-offset-2 mr-4">
+              我创建的活动
+            </button>
+          </Link>
+          <Link to="/my-orders">
+            <button className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-blue-500 focus:ring-offset-2">
+              我的订单
             </button>
           </Link>
         </div>

@@ -341,3 +341,51 @@ module.exports = {
     deleteCommentsByActivityId,
     deleteActivity
 };
+
+/**
+ * 获取用户报名的活动
+ * @param {number} userId - 用户 ID
+ * @param {function} callback - 回调函数，处理查询结果
+ */
+const getActivitiesByUserRegistration = (userId, callback) => {
+    const sql = `
+        SELECT 
+            a.id, 
+            a.name, 
+            a.sport_type, 
+            a.start_time, 
+            a.end_time, 
+            a.location, 
+            a.max_participants, 
+            a.cost, 
+            a.description,
+            a.created_by,
+            u.username
+        FROM activities a
+        JOIN registrations r ON a.id = r.activity_id
+        JOIN users u ON r.user_id = u.id
+        WHERE r.user_id = ?
+    `;
+    db.all(sql, [userId], (err, rows) => {
+        if (err) {
+            console.error('数据库查询用户报名活动出错:', err);
+            return callback(err, null);
+        }
+        callback(null, rows);
+    });
+};
+
+module.exports = {
+    getAllActivities,
+    searchActivities,
+    createActivity,
+    getActivitiesByUser,
+    getActivityById,
+    createRegistration,
+    checkActivityFull,
+    cancelRegistration,
+    deleteRegistrationsByActivityId,
+    deleteCommentsByActivityId,
+    deleteActivity,
+    getActivitiesByUserRegistration
+};

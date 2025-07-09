@@ -176,6 +176,24 @@ const deleteActivity = async (activityId) => {
     });
 };
 
+/**
+ * 获取用户报名的活动
+ * @param {number} userId - 用户 ID
+ * @returns {Promise<Array>} - 包含用户报名活动信息的数组
+ */
+const getActivitiesByUserRegistration = async (userId) => {
+    return new Promise((resolve, reject) => {
+        activityModel.getActivitiesByUserRegistration(userId, (err, activities) => {
+            if (err) {
+                console.error('模型层获取用户报名活动出错:', err);
+                reject(err);
+            } else {
+                resolve(activities);
+            }
+        });
+    });
+};
+
 module.exports = {
     getActivities,
     searchActivities,
@@ -185,5 +203,6 @@ module.exports = {
     createRegistration,
     checkActivityFull,
     cancelRegistration,
-    deleteActivity
+    deleteActivity,
+    getActivitiesByUserRegistration
 };
