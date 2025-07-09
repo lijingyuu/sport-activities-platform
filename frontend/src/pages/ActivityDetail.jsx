@@ -118,6 +118,8 @@ const ActivityDetail = () => {
       <p>创建者 ID: {activity.created_by}</p>
       <p>创建者用户名: {activity.username}</p>
       <p>人数: {activity.registered_count || 0}/{activity.max_participants || '无限制'}</p>
+      {/* 新增显示活动价格 */}
+      <p>价格: {activity.cost} 元</p> 
       <div className="mb-8">
         <button
           className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-blue-500 focus:ring-offset-2 mr-4"

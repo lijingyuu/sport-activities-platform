@@ -10,8 +10,9 @@ const ActivityCard = ({ activity }) => {
             {activity.sport_type && <p className="mb-2">类型: {activity.sport_type}</p>}
             {activity.location && <p className="mb-2">地点: {activity.location}</p>}
             {activity.start_time && activity.end_time && <p>时间: {activity.start_time} - {activity.end_time}</p>}
-            {activity.created_by && <p>创建者 ID: {activity.created_by}</p>}
             {activity.username && <p>创建者用户名: {activity.username}</p>}
+            {/* 新增显示活动价格 */}
+            {activity.cost !== undefined && <p>价格: {activity.cost} 元</p>}
         </Link>
     );
 };
