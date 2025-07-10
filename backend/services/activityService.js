@@ -149,8 +149,7 @@ const cancelRegistration = async (userId, activityId) => {
  */
 const deleteActivity = async (activityId) => {
     return new Promise((resolve, reject) => {
-        // 先删除活动相关的报名记录
-        activityModel.deleteRegistrationsByActivityId(activityId, (err) => {
+        activityModel.deleteActivity(activityId, (err) => {
             if (err) {
                 console.error('删除活动报名记录出错:', err);
                 return reject(err);

@@ -446,6 +446,7 @@ module.exports = {
     createRegistration,
     checkActivityFull,
     cancelRegistration,
+    deleteActivity,
     deleteRegistrationsByActivityId,
     deleteCommentsByActivityId,
     getActivitiesByUserRegistration,
