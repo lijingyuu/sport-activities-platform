@@ -47,7 +47,7 @@ const CommentPage = () => {
 
   return (
     <div className="container mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-8 text-center">活动 {activityId} 的评论</h1>
+      <h1 className="text-gray-800 text-3xl font-bold mb-8 text-center">活动 {activityId} 的评论</h1>
       <div className="mb-8 flex">
         <textarea
           value={newComment}
@@ -63,18 +63,18 @@ const CommentPage = () => {
         </button>
       </div>
       <div>
-        <h2 className="text-2xl font-bold mb-4">评论列表</h2>
+        <h2 className="text-gray-800 text-2xl font-bold mb-4">评论列表</h2>
         {comments.length > 0 ? (
           <ul className="divide-y divide-gray-300">
             {comments.map((comment) => (
               <li key={comment.id} className="py-4">
-                <p className="font-bold">{comment.username}</p>
-                <p>{comment.content}</p>
+                <p className="text-gray-800 text-sm font-bold">{comment.username}</p>
+                <p className="text-gray-800 text-sm">{comment.content}</p>
               </li>
             ))}
           </ul>
-        ) : (
-          <p>暂无评论</p>
+      ) : (
+          <p className='text-gray-800 text-sm'>暂无评论</p>
         )}
       </div>
     </div>

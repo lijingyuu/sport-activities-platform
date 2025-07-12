@@ -4,8 +4,11 @@ import { Link } from 'react-router-dom';
 const ActivityCard = ({ activity }) => {
     console.log('ActivityCard 接收到的活动数据:', activity); 
     return (
-        // 确保链接路径正确
-        <Link to={`/activity/${activity.id}`} className="border p-4 rounded-lg block hover:bg-gray-100 transition-colors">
+        <Link 
+          to={`/activity/${activity.id}`} 
+
+          className="border p-4 rounded-lg block hover:bg-gray-50 transition-colors bg-white"
+        >
             {activity.name && <h3 className="text-xl font-bold mb-2">{activity.name}</h3>}
             {activity.sport_type && <p className="mb-2">类型: {activity.sport_type}</p>}
             {activity.location && <p className="mb-2">地点: {activity.location}</p>}

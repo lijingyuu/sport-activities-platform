@@ -72,7 +72,7 @@ const Home = () => {
 
   return (
     <div className="container mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-8 text-center">运动活动平台首页</h1>
+      <h1 className="text-gray-700 font-bold mb-8 text-center">运动活动平台首页</h1>
       <div className="text-center mb-8">
         {!user ? (
           <>
@@ -89,9 +89,9 @@ const Home = () => {
           </>
         ) : (
           <>
-            <span className="text-gray-700 mr-4">欢迎，{user.username}</span>
+            <span className="text-gray-700 text-2xl mr-4">欢迎，{user.username}</span>
             <button
-              className="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 focus:outline-none focus:ring-red-500 focus:ring-offset-2"
+              className="bg-red-900 text-white px-6 py-3 rounded-lg hover:bg-red-700 focus:outline-none focus:ring-red-500 focus:ring-offset-2"
               onClick={logout}
             >
               退出登录
@@ -102,17 +102,17 @@ const Home = () => {
       {user && (
         <div className="text-center mb-8">
           <Link to="/create-activity">
-            <button className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-green-500 focus:ring-offset-2 mr-4">
+            <button className="bg-amber-900 text-white px-6 py-3 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-green-500 focus:ring-offset-2 mr-4">
               创建活动
             </button>
           </Link>
           <Link to="/my-activities">
-            <button className="bg-yellow-600 text-white px-6 py-3 rounded-lg hover:bg-yellow-700 focus:outline-none focus:ring-yellow-500 focus:ring-offset-2 mr-4">
+            <button className="bg-amber-900 text-white px-6 py-3 rounded-lg hover:bg-yellow-700 focus:outline-none focus:ring-yellow-500 focus:ring-offset-2 mr-4">
               我创建的活动
             </button>
           </Link>
           <Link to="/my-orders">
-            <button className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-blue-500 focus:ring-offset-2">
+            <button className="bg-amber-900 text-white px-6 py-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-blue-500 focus:ring-offset-2">
               我的订单
             </button>
           </Link>
@@ -120,7 +120,7 @@ const Home = () => {
       )}
       <SearchBar onSearch={handleSearch} />
       {searchError && (
-        <div className="text-center py-20 text-orange-500">{searchError}</div>
+        <div className="text-orange-500 text-center py-20">{searchError}</div>
       )}
       {Array.isArray(filteredActivities) ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

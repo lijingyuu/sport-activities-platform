@@ -112,15 +112,16 @@ const ActivityDetail = () => {
 
   return (
     <div className="container mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-8 text-center">活动详情 - {activity.name}</h1>
-      <p className="mb-2">类型: {activity.sport_type}</p>
-      <p className="mb-2">地点: {activity.location}</p>
-      <p>时间: {activity.start_time} - {activity.end_time}</p>
-      <p>创建者 ID: {activity.created_by}</p>
-      <p>创建者用户名: {activity.username}</p>
-      <p>人数: {activity.registered_count || 0}/{activity.max_participants || '无限制'}</p>
-      {/* 新增显示活动价格 */}
-      <p>价格: {activity.cost} 元</p> 
+      <h1 className="text-3xl font-bold mb-8 text-center text-gray-800">活动详情 - {activity.name}</h1>
+      <p className="mb-2 text-gray-800">类型: {activity.sport_type}</p>
+      <p className="mb-2 text-gray-800">地点: {activity.location}</p>
+      <p className="text-gray-800">时间: {activity.start_time} - {activity.end_time}</p>
+      <p className="text-gray-800">创建者 ID: {activity.created_by}</p>
+      <p className="text-gray-800">创建者用户名: {activity.username}</p>
+      <p className="text-gray-800">人数: {activity.registered_count || 0}/{activity.max_participants || '无限制'}</p>
+      <p className="text-gray-800">价格: {activity.cost} 元</p>
+      
+      {/* 按钮保持原有背景色，仅修改文字颜色 */}
       <div className="mb-8">
         <button
           className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-blue-500 focus:ring-offset-2 mr-4"
@@ -143,18 +144,26 @@ const ActivityDetail = () => {
           </button>
         )}
       </div>
-      <h2 className="text-2xl font-bold mb-4">已报名用户列表</h2>
+
+      <h2 className="text-2xl font-bold mb-4 text-gray-800">已报名用户列表</h2>
       {activity.registered_users && activity.registered_users.length > 0 ? (
         <ul className="list-disc list-inside">
           {activity.registered_users.map(registeredUser => (
-            <li key={registeredUser.id}>{registeredUser.username} ({registeredUser.email})</li>
+
+            <li key={registeredUser.id} className="text-gray-800">
+              {registeredUser.username} ({registeredUser.email})
+            </li>
           ))}
         </ul>
       ) : (
-        <p>暂无报名用户</p>
+
+        <p className="text-gray-800">暂无报名用户</p>
       )}
-      {/* 确保 activityId 正确传递 */}
-      <Link to={`/activity/${activityId}/comments`}> 
+
+
+      
+      {/* 评论区按钮 */}
+      <Link to={`/activity/${activityId}/comments`}>
         <button className="mt-4 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-green-500 focus:ring-offset-2">
           评论区
         </button>

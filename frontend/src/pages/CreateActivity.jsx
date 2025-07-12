@@ -48,8 +48,8 @@ const CreateActivity = () => {
   };
 
   return (
-    <div className="container mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-8 text-center">创建活动</h1>
+    <div className="container mx-auto p-6 center">
+      <h1 className="text-gray-800 text-3xl font-bold mb-8 text-center">创建活动</h1>
       <form onSubmit={handleSubmit} className="max-w-md mx-auto">
         <div className="mb-4">
           <label htmlFor="name" className="block text-gray-700 font-medium mb-2">活动名称</label>
