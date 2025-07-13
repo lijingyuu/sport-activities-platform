@@ -145,19 +145,22 @@ const ActivityDetail = () => {
         )}
       </div>
 
-      <h2 className="text-2xl font-bold mb-4 text-gray-800">已报名用户列表</h2>
-      {activity.registered_users && activity.registered_users.length > 0 ? (
-        <ul className="list-disc list-inside">
-          {activity.registered_users.map(registeredUser => (
-
-            <li key={registeredUser.id} className="text-gray-800">
-              {registeredUser.username} ({registeredUser.email})
-            </li>
-          ))}
-        </ul>
-      ) : (
-
-        <p className="text-gray-800">暂无报名用户</p>
+      {/* 仅创建者可见的报名用户列表 */}
+      {user && activity && user.id === activity.created_by && (
+        <>
+          <h2 className="text-2xl font-bold mb-4 text-gray-800">已报名用户列表</h2>
+          {activity.registered_users && activity.registered_users.length > 0 ? (
+            <ul className="list-disc list-inside">
+              {activity.registered_users.map(registeredUser => (
+                <li key={registeredUser.id} className="text-gray-800">
+                  {registeredUser.username} ({registeredUser.email})
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-gray-800">暂无报名用户</p>
+          )}
+        </>
       )}
 
 
