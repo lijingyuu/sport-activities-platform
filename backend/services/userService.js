@@ -38,6 +38,9 @@ const registerUser = async (userData) => {
 
 // 用户登录
 const loginUser = async (email, password) => {
+    if (!email || !password) {
+        throw new Error('邮箱和密码不能为空');
+    }
     return new Promise((resolve, reject) => {
         userModel.getUserByEmail(email, async (err, user) => {
             if (err) {

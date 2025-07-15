@@ -3,12 +3,12 @@ const router = express.Router();
 const activityController = require('../controllers/activityController');
 
 // 打印所有函数的类型，包括新增的 getActivitiesByUserRegistration
-console.log('getActivities 类型:', typeof activityController.getActivities);
-console.log('searchActivities 类型:', typeof activityController.searchActivities);
-console.log('createActivity 类型:', typeof activityController.createActivity);
-console.log('getActivitiesByUser 类型:', typeof activityController.getActivitiesByUser);
-console.log('cancelRegistration 类型:', typeof activityController.cancelRegistration);
-console.log('getActivitiesByUserRegistration 类型:', typeof activityController.getActivitiesByUserRegistration); // 打印新函数类型
+// console.log('getActivities 类型:', typeof activityController.getActivities);
+// console.log('searchActivities 类型:', typeof activityController.searchActivities);
+// console.log('createActivity 类型:', typeof activityController.createActivity);
+// console.log('getActivitiesByUser 类型:', typeof activityController.getActivitiesByUser);
+// console.log('cancelRegistration 类型:', typeof activityController.cancelRegistration);
+// console.log('getActivitiesByUserRegistration 类型:', typeof activityController.getActivitiesByUserRegistration); // 打印新函数类型
 
 // 获取所有活动
 router.get('/', activityController.getActivities);
@@ -35,7 +35,7 @@ router.delete('/:activityId', activityController.deleteActivity);
 router.post('/', activityController.createActivity);
 
 // 打印新函数类型
-console.log('getActivitiesByUserRegistration 类型:', typeof activityController.getActivitiesByUserRegistration);
+// console.log('getActivitiesByUserRegistration 类型:', typeof activityController.getActivitiesByUserRegistration);
 
 // 获取用户报名的活动
 router.get('/user/:userId/registrations', activityController.getActivitiesByUserRegistration);

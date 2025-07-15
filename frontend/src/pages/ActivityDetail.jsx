@@ -97,8 +97,9 @@ const ActivityDetail = () => {
       try {
         await axios.delete(`http://localhost:3001/api/activities/${activityId}`);
         alert('活动删除成功');
-        // 携带参数跳转到首页，触发重新获取活动列表
-        navigate(`/?refetch=true`);
+        // 修改跳转逻辑
+        navigate(`/?refetch=${encodeURIComponent('true')}`);
+        
       } catch (err) {
         alert('删除活动失败，请稍后重试');
         console.error('删除活动出错:', err);

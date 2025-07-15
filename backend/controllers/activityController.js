@@ -209,8 +209,12 @@ const createComment = async (req, res) => {
  * @param {Object} res - 响应对象
  */
 const getCommentsByActivityId = async (req, res) => {
+    const { activityId } = req.params;
+    // 新增参数校验
+    if (!activityId || activityId === '*') {
+        return res.status(400).json({ message: '无效的活动ID' });
+    }
     try {
-        const { activityId } = req.params;
         const comments = await activityService.getCommentsByActivityId(activityId);
         res.json(comments);
     } catch (error) {

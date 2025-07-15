@@ -1,13 +1,15 @@
 require('dotenv').config();
 const express = require('express');
+const path = require('path');  // 新增path模块
 const cors = require('cors');
 const app = express();
 const port = process.env.PORT || 3001;
 
-// 配置 cors 中间件，允许所有来源的请求
-app.use(cors());
+// 新增静态资源托管 (放在其他中间件之前)
+app.use(express.static(path.join(__dirname, '../public')));
 
-// 解析 JSON 格式的请求体
+// 保留现有中间件配置
+app.use(cors());
 app.use(express.json());
 
 // 添加日志中间件
@@ -40,4 +42,9 @@ app.listen(port, () => {
 // 添加根路径的 GET 请求处理
 app.get('/', (req, res) => {
     res.send('后端服务器正常运行');
+});
+
+// 新增SPA回退路由 (放在所有路由之后)
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../public/index.html'));
 });
