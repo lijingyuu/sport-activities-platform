@@ -17,6 +17,8 @@ CREATE TABLE IF NOT EXISTS activities (
     start_time DATETIME NOT NULL,
     end_time DATETIME NOT NULL,
     max_participants INTEGER,
+    -- 添加 cost 列，可根据需求设置默认值和约束
+    cost REAL DEFAULT 0, 
     created_by INTEGER NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (created_by) REFERENCES users(id)
@@ -32,6 +34,7 @@ CREATE TABLE IF NOT EXISTS registrations (
     FOREIGN KEY (activity_id) REFERENCES activities(id)
 );
 
+-- 评论表，用于存储用户对活动的评论
 -- 评论表，用于存储用户对活动的评论
 CREATE TABLE IF NOT EXISTS comments (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
